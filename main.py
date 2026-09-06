@@ -1,5 +1,6 @@
 import json
 import torch
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 from pydantic import BaseModel, conlist
 from src.model import build_model
@@ -10,6 +11,13 @@ CONFIG_PATH = "model_config.json"
 app = FastAPI(title="MNIST MLP API")
 model = None
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins (good for testing). In production, replace with ["http://localhost:3000", "https://your-nextjs-domain.com"]
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods (POST, GET, etc.)
+    allow_headers=["*"],  # Allows all headers
+)
 
 class PredictRequest(BaseModel):
     pixels: conlist(float, min_length=784, max_length=784)  # flattened 28x28, 0-1 range
