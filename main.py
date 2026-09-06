@@ -13,10 +13,10 @@ model = None
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins (good for testing). In production, replace with ["http://localhost:3000", "https://your-nextjs-domain.com"]
-    allow_credentials=True,
-    allow_methods=["*"],  # Allows all methods (POST, GET, etc.)
-    allow_headers=["*"],  # Allows all headers
+    allow_origins=["https://lochan.vercel.app"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 class PredictRequest(BaseModel):
