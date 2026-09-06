@@ -1,0 +1,6 @@
+fastapi[standard]
+torch
+numpy
+scikit-learn
+matplotlib
+pandas
